@@ -1,0 +1,21 @@
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+:root {
+  --brand-50: #eef6ff;
+  --brand-100: #d9ecff;
+  --brand-500: #0066ff;
+  --brand-600: #0052cc;
+  --brand-700: #0040a8;
+  --brand-900: #002b70;
+  --accent-500: #ff6600;
+  --accent-600: #e65c00;
+}
+
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

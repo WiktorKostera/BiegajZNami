@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiegajZNami – Największy kalendarz biegów w Polsce</title>
+    <!-- Font Inter & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CDN + kolory marki -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eef6ff',
+                            100: '#d9ecff',
+                            500: '#0066ff',
+                            600: '#0052cc',
+                            700: '#0040a8',
+                            900: '#002b70',
+                        },
+                        accent: {
+                            500: '#ff6600',
+                            600: '#e65c00',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Styl lokalny -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-person-running text-xl"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-900">Biegaj<span class="text-brand-600">ZNami</span></span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Kalendarz biegów</a>
+                <a href="#korzysci" class="hover:text-brand-600 transition">Dlaczego my</a>
+                <a href="#newsletter" class="hover:text-brand-600 transition">Newsletter</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <a href="#wyszukiwarka" id="cta-nav" data-cta-location="navbar" class="bg-accent-500 hover:bg-accent-600 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-md transition transform active:scale-95">
+                    Szukaj biegu
+                </a>
+            </div>
+        </div>
+    </header>
+
+<!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 text-white py-10 sm:py-16 md:py-24 px-3 sm:px-6 lg:px-8 overflow-x-clip">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 w-full">
+            <span class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-semibold bg-white/10 text-white backdrop-blur border border-white/20 mb-4 sm:mb-6 max-w-full">
+                <i class="fa-solid fa-bolt text-accent-500 shrink-0"></i>
+                <span class="truncate">Agregator i kalendarz startów w Polsce</span>
+            </span>
+            <h1 class="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6 sm:mb-10 break-words">
+                Aktualny kalendarz imprez biegowych w całej Polsce bez zakładania konta i zbędnych kroków.
+            </h1>
+
+            <!-- Quick Search Bar Widget inside Hero -->
+            <div id="wyszukiwarka" class="bg-white p-3.5 sm:p-6 rounded-2xl shadow-2xl text-slate-800 w-full max-w-3xl mx-auto border border-slate-100 box-border">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <!-- Search input -->
+                    <div class="relative text-left min-w-0">
+                        <label for="searchInput" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Szukaj nazwy lub miasta</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="searchInput" placeholder="np. Warszawa, Półmaraton..." class="w-full min-w-0 pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                        </div>
+                    </div>
+                    <!-- Województwo / Lokalizacja -->
+                    <div class="text-left min-w-0">
+                        <label for="regionSelect" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Województwo</label>
+                        <div class="relative">
+                            <select id="regionSelect" class="appearance-none w-full min-w-0 pl-3.5 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 font-medium focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:bg-white transition cursor-pointer">
+                                <option value="">Wszystkie województwa</option>
+                                <option value="mazowieckie">Mazowieckie</option>
+                                <option value="małopolskie">Małopolskie</option>
+                                <option value="dolnośląskie">Dolnośląskie</option>
+                                <option value="wielkopolskie">Wielkopolskie</option>
+                                <option value="pomorskie">Pomorskie</option>
+                            </select>
+                            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400 text-xs">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Dystans -->
+                    <div class="text-left min-w-0">
+                        <label for="distanceSelect" class="block text-xs font-semibold text-slate-500 uppercase mb-1">Dystans</label>
+                        <div class="relative">
+                            <select id="distanceSelect" class="appearance-none w-full min-w-0 pl-3.5 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 font-medium focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:bg-white transition cursor-pointer">
+                                <option value="">Wszystkie dystanse</option>
+                                <option value="5k">5 km</option>
+                                <option value="10k">10 km</option>
+                                <option value="półmaraton">Półmaraton (21.1 km)</option>
+                                <option value="maraton">Maraton (42.2 km)</option>
+                                <option value="górski">Bieg górski / Ultra</option>
+                            </select>
+                            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400 text-xs">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <button id="cta-hero" data-cta-location="hero" onclick="filterBiegow()" class="w-full max-w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-3 px-4 sm:px-6 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                    <i class="fa-solid fa-person-running shrink-0"></i>
+                    <span class="truncate">Znajdź swój bieg</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP / Oferta Section -->
+    <section id="korzysci" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Dlaczego biegacze wybierają BiegajZNami?</h2>
+            <p class="text-slate-600 mt-2">Koniec z szukaniem informacji po dziesiątkach grup na Facebooku.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Błyskawiczne filtry</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Natychmiastowe wyszukiwanie po lokalizacji, terminie, typie nawierzchni i dystansie bez przeładowywania strony.</p>
+            </div>
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Bez zakładania konta</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Szukasz, znajdujesz i jednym kliknięciem lądujesz na oficjalnej stronie zapisów organizatora. Zero zbędnych kroków.</p>
+            </div>
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">Zawsze aktualne dane</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Jawna data weryfikacji wpisów, statusy zapisów (otwarte / ostatnie miejsca) oraz możliwość szybkiego zgłoszenia błędu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lista Biegów & Wyniki (Sekcja oferty) -->
+    <section id="oferta" class="py-12 bg-slate-100/70 border-t border-b border-slate-200 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">Nadchodzące zawody biegowe</h2>
+                    <p class="text-sm text-slate-500 mt-1">Znaleziono <span id="licznikBiegow" class="font-bold text-slate-800">12</span> imprez spełniających kryteria</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase">Sortuj:</span>
+                    <div class="relative">
+                        <select id="sortSelect" onchange="sortujBiegi()" class="appearance-none bg-white border border-slate-300 rounded-xl pl-3 pr-8 py-1.5 text-sm text-slate-800 font-medium focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition cursor-pointer">
+                            <option value="data">Najbliższe daty</option>
+                            <option value="nazwa">Alfabetycznie</option>
+                        </select>
+                        <span class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-slate-400 text-xs">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid biegów -->
+            <div id="biegiGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Wypełniane dynamicznie przez JS -->
+            </div>
+
+            <!-- Stan braku wyników -->
+            <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 mt-4">
+                <div class="text-slate-400 text-4xl mb-3"><i class="fa-solid fa-face-sad-tear"></i></div>
+                <h3 class="text-lg font-bold text-slate-800">Brak biegów spełniających kryteria</h3>
+                <p class="text-sm text-slate-500 mt-1">Spróbuj zmienić parametry wyszukiwania lub zresetować filtry.</p>
+                <button onclick="resetFiltrow()" class="mt-4 bg-brand-600 text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-brand-700 transition cursor-pointer">Resetuj filtry</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <div class="bg-gradient-to-r from-brand-900 to-brand-700 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="relative z-10 max-w-xl mx-auto">
+                <span class="bg-white/10 text-brand-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">Czwartkowy rozkład biegowy</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Nie przegap żadnego startu w swojej okolicy!</h2>
+                <p class="text-brand-100 text-sm mb-8">Zapisz się do newslettera, a co czwartek otrzymasz świeże zestawienie nowych biegów i nadchodzących weekendowych zawodów.</p>
+                
+                <form id="newsletterForm" onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" id="newsletterEmail" required placeholder="Wpisz swój adres e-mail..." class="flex-grow px-4 py-3 rounded-xl text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-accent-500">
+                    <button type="submit" id="cta-newsletter" data-cta-location="newsletter" class="bg-accent-500 hover:bg-accent-600 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-lg transition whitespace-nowrap cursor-pointer">
+                        Zapisz się
+                    </button>
+                </form>
+                <div id="newsletterSuccess" class="hidden mt-4 p-3 bg-emerald-500/20 border border-emerald-400 text-emerald-100 text-sm rounded-xl font-medium">
+                    <i class="fa-solid fa-circle-check mr-2"></i> Dziękujemy! Sprawdź skrzynkę odbiorczą w najbliższy czwartek.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-2">
+                <div class="bg-brand-600 text-white p-1.5 rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-person-running text-base"></i>
+                </div>
+                <span class="text-lg font-bold text-slate-900">Biegaj<span class="text-brand-600">ZNami</span></span>
+            </div>
+            <p class="text-xs text-slate-500 text-center md:text-left">
+                © 2026 BiegajZNami. Wszystkie biegi w Polsce w jednym miejscu. Projekt agregatora zawodów biegowych.
+            </p>
+            <div class="flex items-center space-x-4 text-slate-600 text-sm">
+                <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Regulamin</a>
+                <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Polityka prywatności</a>
+                <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Symulacja Zewnętrznego Przejścia do Zapisów -->
+    <div id="zapisyModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all text-left">
+            <div class="flex justify-between items-start mb-4">
+                <div class="bg-brand-50 text-brand-600 p-2.5 rounded-xl">
+                    <i class="fa-solid fa-external-link-alt text-xl"></i>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Przechodzisz do zapisów zewnętrznych</h3>
+            <p class="text-xs text-slate-500 mb-4">Opuszczasz serwis BiegajZNami i zostaniesz przekierowany na oficjalną, zweryfikowaną stronę organizatora:</p>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-6 text-sm font-semibold text-slate-800 truncate" id="modalUrlText">
+                https://zapisy.organizator.pl/bieg
+            </div>
+            <div class="flex gap-3">
+                <button onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">
+                    Anuluj
+                </button>
+                <a id="modalConfirmBtn" href="#" target="_blank" onclick="closeModal()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2.5 rounded-xl text-sm text-center shadow-md transition flex items-center justify-center gap-2">
+                    Przejdź teraz <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Zgłoś błąd -->
+    <div id="bladModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all text-left">
+            <div class="flex justify-between items-start mb-4">
+                <div class="bg-amber-50 text-amber-600 p-2.5 rounded-xl">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+                <button onclick="closeBladModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1">Zgłoś błąd w danych biegu</h3>
+            <p id="bladBiegInfo" class="text-xs font-medium text-brand-600 mb-2"></p>
+            <p class="text-xs text-slate-500 mb-4">Pomóż nam dbać o aktualność informacji. Co jest nie tak z tym biegiem?</p>
+            <form onsubmit="handleBladSubmit(event)">
+                <textarea id="bladOpis" required placeholder="Opisz błąd (np. nieaktualna data, zły link, odwołany bieg)..." class="w-full h-24 p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeBladModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition cursor-pointer">Anuluj</button>
+                    <button type="submit" class="flex-1 bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-md transition cursor-pointer">Wyślij zgłoszenie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast powiadomienie -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl text-sm flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastText">Operacja zakończona sukcesem!</span>
+    </div>
+
+    <!-- Skrypt JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
