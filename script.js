@@ -1,6 +1,46 @@
 // Inicjalizacja lokalnej warstwy danych dla GTM
 window.dataLayer = window.dataLayer || [];
 
+// Otwieranie okna ustawień zgód Cookiebot po kliknięciu przycisku „Ustawienia prywatności”
+function openPrivacySettings() {
+    if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
+        window.Cookiebot.renew();
+    } else {
+        showToast("Baner zgód Cookiebot nie jest jeszcze załadowany.");
+    }
+}
+
+// Obsługa cofnięcia zgody na podstawie zdarzenia CookiebotOnConsentReady (bez pętli odświeżania)
+let previousConsentState = null;
+
+window.addEventListener('CookiebotOnConsentReady', function () {
+    if (!window.Cookiebot || !window.Cookiebot.consent) return;
+
+    const currentConsent = {
+        preferences: Boolean(window.Cookiebot.consent.preferences),
+        statistics: Boolean(window.Cookiebot.consent.statistics),
+        marketing: Boolean(window.Cookiebot.consent.marketing)
+    };
+
+    // Pierwszy odczyt po załadowaniu strony zapisuje tylko stan bazowy (chroni przed pętlą reloadu)
+    if (previousConsentState === null) {
+        previousConsentState = currentConsent;
+        return;
+    }
+
+    // Sprawdzenie, czy którakolwiek wcześniej udzielona kategoria (true) została cofnięta (false)
+    const wasAnyCategoryRevoked =
+        (previousConsentState.preferences && !currentConsent.preferences) ||
+        (previousConsentState.statistics && !currentConsent.statistics) ||
+        (previousConsentState.marketing && !currentConsent.marketing);
+
+    previousConsentState = currentConsent;
+
+    if (wasAnyCategoryRevoked) {
+        window.location.reload();
+    }
+});
+
 // Flagi kontrolujące jednorazowe wysłanie zdarzeń formularza w ramach jednego wyświetlenia strony
 let formStarted = false;
 let leadSubmitted = false;
