@@ -239,8 +239,7 @@
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4 text-slate-600 text-sm">
                 <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Regulamin</a>
-                <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Polityka prywatności</a>
-                <button type="button" id="privacy-settings-btn" onclick="openPrivacySettings()" class="hover:text-brand-600 transition underline cursor-pointer">
+                <button type="button" id="privacy-settings-btn" onclick="if(window.Cookiebot){window.Cookiebot.renew();}" class="hover:text-brand-600 transition underline cursor-pointer">
                     Ustawienia prywatności
                 </button>
                 <a href="#wyszukiwarka" class="hover:text-brand-600 transition">Kontakt</a>
